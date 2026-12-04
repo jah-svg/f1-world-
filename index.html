@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="F1 WORLD – dein Formula 1 Fan Hub">
+<title>F1 WORLD</title>
+<style>
+:root{--bg:#101014;--panel:#19191f;--panel2:#222229;--line:#34343e;--muted:#a5a5b0;--text:#f7f7f8;--red:#e10600;--orange:#ff8700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit}
+header{position:sticky;top:0;z-index:10;background:#101014ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{max-width:1120px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:1000;letter-spacing:-1.5px}.logo span{color:var(--red)}.season{font-size:10px;letter-spacing:2px;color:#aaa;margin-top:1px}
+.pill{background:#292930;border:1px solid #444;padding:5px 8px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px}
+nav{max-width:1120px;margin:auto;display:flex;overflow:auto;scrollbar-width:none;padding:0 12px}
+nav button{flex:1;min-width:76px;background:none;border:0;border-bottom:3px solid transparent;padding:13px 8px;color:#aaa;font-size:11px;font-weight:900;letter-spacing:.7px}
+nav button.active{color:#fff;border-bottom-color:var(--red)}
+main{max-width:1120px;margin:auto;padding:18px 16px 90px}
+.hero{min-height:265px;border-radius:13px;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(90deg,#09090cf2,#09090c44),linear-gradient(130deg,#25252d,#7b171b 58%,#17171d);position:relative}
+.hero:after{content:"F1";position:absolute;right:15px;top:-18px;font-size:170px;font-weight:1000;color:#ffffff0d;letter-spacing:-15px}
+.hero>*{position:relative;z-index:1}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#ff625d;text-transform:uppercase}
+h1{font-size:clamp(29px,6vw,48px);line-height:.98;letter-spacing:-2px;margin:9px 0}
+h2{font-size:20px;margin:0;font-weight:900}h3{font-size:15px;margin:0 0 7px}
+p{margin:6px 0}.muted{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 13px;border:1px solid #50505b;border-radius:5px;background:#292930;color:white;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.4px}
+.btn.primary{background:var(--red);border-color:var(--red)}.btn:active{transform:scale(.98)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 11px;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}
+.big{font-size:25px;margin-bottom:8px}.tag{display:inline-block;background:#303038;color:#ddd;padding:4px 7px;border-radius:3px;font-size:9px;font-weight:900;letter-spacing:.6px}
+.stat{font-size:24px;font-weight:1000}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.team{border-left:4px solid var(--team);background:var(--panel);padding:13px;border-radius:7px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.teamname{font-weight:900}.tiny{font-size:10px;color:var(--muted)}
+.search{width:100%;background:#202027;color:#fff;border:1px solid #444;border-radius:6px;padding:12px;margin:10px 0 12px;outline:none}
+.search:focus{border-color:#aaa}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 13px}
+.filter{border:1px solid #45454f;background:#202027;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800;color:#bbb}
+.filter.active{background:#fff;color:#111;border-color:#fff}
+.notice{border-left:3px solid var(--orange);padding:10px 12px;background:#29251f;color:#ddd;font-size:12px;border-radius:4px;margin-top:10px}
+.linkrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+footer{text-align:center;color:#777;font-size:10px;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:320px;padding:34px}main{padding-top:24px}}
+@media(max-width:390px){nav button{min-width:67px;font-size:10px;padding-inline:5px}.hero{padding:18px}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="logo">F1 <span style="color:#ff5a55">WORLD</span></div><div class="season">YOUR FORMULA 1 FAN HUB</div></div><span class="pill">2026 SEASON</span></div>
+ <nav aria-label="Hauptnavigation">
+  <button class="active" data-page="home">HOME</button><button data-page="live">LIVE</button><button data-page="standings">RANKING</button><button data-page="news">NEWS</button><button data-page="teams">TEAMS</button><button data-page="drivers">DRIVERS</button><button data-page="more">MORE</button>
+ </nav>
+</header>
+<main id="app"></main>
+<footer>F1 WORLD · unabhängiges Fan-Projekt · nicht mit Formula 1 verbunden</footer>
+<script>
+const API="https://api.openf1.org/v1";
+const TEAM_DATA=[["McLaren","#ff8700"],["Ferrari","#e80020"],["Mercedes","#00a19c"],["Red Bull Racing","#354b91"],["Aston Martin","#00665e"],["Williams","#1684d8"],["Alpine","#ed72a5"],["Haas","#b9b9b9"],["Racing Bulls","#6699cc"],["Audi","#d71920"],["Cadillac","#c7b27a"]];
+const U={timing:"https://www.formula1.com/en/timing",news:"https://www.formula1.com/en/latest",calendar:"https://www.formula1.com/en/racing/2026",photos:"https://www.formula1.com/en/photos"};
+const state={sessions:[],latest:null,drivers:[],results:[],driverStandings:[],teamStandings:[],loaded:false,error:""};
+const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A=(url,label)=>`<a class="btn primary" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`;
+const P=(title,body)=>`<section class="card" style="margin:12px 0"><h2>${title}</h2>${body}</section>`;
+const fmtTime=s=>s?new Date(s).toLocaleString("de-AT",{dateStyle:"medium",timeStyle:"short"}):"—";
+async function get(path){const r=await fetch(API+path);if(!r.ok)throw new Error("API-Antwort "+r.status);return r.json();}
+async function loadData(){
+ const status=document.getElementById("apiStatus"); if(status)status.textContent="Lade F1-Daten …";
+ try{
+  const yr=new Date().getFullYear();
+  state.sessions=await get(`/sessions?year=${yr}`);
+  const now=Date.now();
+  const completed=state.sessions.filter(x=>x.date_end && new Date(x.date_end).getTime()<now).sort((a,b)=>new Date(b.date_end)-new Date(a.date_end));
+  state.latest=completed[0]||state.sessions.slice().sort((a,b)=>new Date(b.date_start)-new Date(a.date_start))[0]||null;
+  if(state.latest){
+   const key=state.latest.session_key;
+   const tasks=[get(`/drivers?session_key=${key}`),get(`/session_result?session_key=${key}`)];
+   const race=completed.filter(x=>x.session_type==="Race").sort((a,b)=>new Date(b.date_end)-new Date(a.date_end))[0];
+   if(race){
+    tasks.push(get(`/championship_drivers?session_key=${race.session_key}`).catch(()=>[]));
+    tasks.push(get(`/championship_teams?session_key=${race.session_key}`).catch(()=>[]));
+   }else{tasks.push(Promise.resolve([]),Promise.resolve([]));}
+   [state.drivers,state.results,state.driverStandings,state.teamStandings]=await Promise.all(tasks);
+  }
+  state.loaded=true;state.error="";
+ }catch(e){state.error=e.message||"Verbindung fehlgeschlagen";state.loaded=false;}
+ const active=document.querySelector("nav button.active")?.dataset.page||"home";show(active);
+}
+function apiNote(){return `<div class="notice" id="apiStatus">${state.loaded?"Datenquelle verbunden: OpenF1 · historische Daten":"Verbinde mit OpenF1 …"}</div>`;}
+function resultRows(rows,limit=20){return rows.slice().sort((a,b)=>(a.position||999)-(b.position||999)).slice(0,limit).map(r=>{const d=state.drivers.find(x=>String(x.driver_number)===String(r.driver_number));return `<div class="row"><span><b>${esc(r.position)}.</b> ${esc(d?.full_name||("Fahrer #"+r.driver_number))}<div class="tiny">${esc(d?.team_name||"")}</div></span><b>${r.duration?esc(typeof r.duration==="number"?r.duration.toFixed(3)+" s":r.duration):esc(r.gap_to_leader||"—")}</b></div>`}).join("")||`<p class="muted">Für diese Session sind noch keine Resultate verfügbar.</p>`;}
+function driverRows(rows){return rows.map(d=>`<div class="row"><span><b>${esc(d.full_name)}</b><div class="tiny">${esc(d.team_name)} · #${esc(d.driver_number)}</div></span><span class="tag">${esc(d.name_acronym||"F1")}</span></div>`).join("")||`<p class="muted">Keine Fahrerdaten verfügbar.</p>`;}
+function teamStandings(){return state.teamStandings.slice().sort((a,b)=>(a.position_current||999)-(b.position_current||999)).map(t=>`<div class="row"><span><b>${esc(t.position_current||"—")}.</b> ${esc(t.team_name)}</span><b>${esc(t.points_current??"—")} PTS</b></div>`).join("")||`<p class="muted">Teamwertung ist für die letzte abgeschlossene Rennsession noch nicht verfügbar.</p>`;}
+const pages={
+home:()=>`<section class="hero"><div class="eyebrow">WELCOME TO THE GRID</div><h1>THE WORLD OF<br>FORMULA 1.</h1><p>Dein F1-Hub für Renninfos, Ergebnisse, Fahrer und Teams.</p><div class="actions"><button class="btn primary" data-go="live">LIVE HUB ↗</button><button class="btn" data-go="standings">RANKING</button></div></section>
+<div class="section-head"><h2>F1 Dashboard</h2><span class="tiny">2026 SEASON</span></div>
+<div class="grid">
+<article class="card"><div class="big">🏁</div><h3>Race data</h3><p class="muted">Sessions und Resultate aus OpenF1</p><button class="btn" data-go="live">OPEN ↗</button></article>
+<article class="card"><div class="big">🏆</div><h3>Championship</h3><p class="muted">Fahrer- und Teamwertung</p><button class="btn" data-go="standings">VIEW ↗</button></article>
+<article class="card"><div class="big">📰</div><h3>Latest news</h3><p class="muted">News von Formula 1</p><button class="btn" data-go="news">READ ↗</button></article>
+<article class="card"><div class="big">🏎️</div><h3>Teams</h3><p class="muted">Alle Teams und Teamdaten</p><button class="btn" data-go="teams">EXPLORE ↗</button></article>
+<article class="card"><div class="big">👤</div><h3>Drivers</h3><p class="muted">Fahrerübersicht</p><button class="btn" data-go="drivers">EXPLORE ↗</button></article>
+<article class="card"><div class="big">📸</div><h3>F1 Gallery</h3><p class="muted">Offizielle Rennfotos</p><button class="btn" data-go="more">OPEN ↗</button></article></div>
+${P("LATEST SESSION",state.latest?`<b>${esc(state.latest.meeting_name)} · ${esc(state.latest.session_name)}</b><p class="muted">${fmtTime(state.latest.date_start)}</p>`:`<p class="muted">Session-Informationen werden geladen.</p>`)}${apiNote()}<div class="actions"><button class="btn" onclick="loadData()">↻ REFRESH DATA</button></div>`,
+live:()=>`${P("LIVE & SESSION HUB",`<p class="muted">OpenF1 liefert historische Session-Daten kostenlos. Echte Echtzeitdaten während einer laufenden Session sind bei OpenF1 ein kostenpflichtiges Angebot.</p>${A(U.timing,"OFFICIAL LIVE TIMING")}`)}${P("LATEST SESSION",state.latest?`<b>${esc(state.latest.meeting_name)}</b><p>${esc(state.latest.session_name)} · ${esc(state.latest.location)}</p><p class="muted">${fmtTime(state.latest.date_start)}</p>`:`<p class="muted">Keine Session geladen.</p>`)}${P("SESSION RESULTS",resultRows(state.results))}${apiNote()}`,
+standings:()=>`${P("DRIVERS' CHAMPIONSHIP",state.driverStandings.slice().sort((a,b)=>(a.position_current||999)-(b.position_current||999)).map(x=>{const d=state.drivers.find(y=>String(y.driver_number)===String(x.driver_number));return `<div class="row"><span><b>${esc(x.position_current||"—")}.</b> ${esc(d?.full_name||"Driver #"+x.driver_number)}</span><b>${esc(x.points_current??"—")} PTS</b></div>`}).join("")||`<p class="muted">Die Wertung erscheint nach einer abgeschlossenen Rennsession.</p>`)}${P("CONSTRUCTORS' CHAMPIONSHIP",teamStandings())}${apiNote()}`,
+drivers:()=>`${P("2026 DRIVER GRID",driverRows(state.drivers))}${apiNote()}`,
+
+teams:()=>`<div class="section-head"><h2>2026 TEAMS</h2><span class="tiny">THE GRID</span></div><div class="grid">${TEAM_DATA.map(t=>`<article class="team" style="--team:${t[1]}"><div class="teamname">${t[0]}</div><div class="tiny">TEAM PROFILE · DATA</div></article>`).join("")}</div>${P("TEAM STANDINGS",teamStandings())}${apiNote()}`,
+news:()=>P("LATEST F1 NEWS",`<p class="muted">Rennberichte, Interviews und Neuigkeiten direkt von Formula 1.</p>${A("https://www.formula1.com/en/latest","READ F1 NEWS")}`),
+more:()=>`${P("RACE CALENDAR",`<p class="muted">Alle Grands Prix und Wochenend-Zeitpläne.</p>${A("https://www.formula1.com/en/racing/2026","2026 CALENDAR")}`)}${P("F1 PHOTO GALLERY",`<p class="muted">Offizielle Fotos aus Rennen und Boxengasse.</p>${A("https://www.formula1.com/en/photos","PHOTO GALLERY")}`)}${P("DATA SOURCE",`<p class="muted">OpenF1 · unabhängige F1-Daten-API. Historische Daten ab 2023.</p>${A("https://openf1.org/docs/","OPEN API DOCS")}`)}`
+};
+function show(page){document.querySelector("#app").innerHTML=(pages[page]||pages.home)();document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-page],[data-go]");if(b)show(b.dataset.page||b.dataset.go)});
+show("home");loadData();
+</script>
+
+<script>
+let deferredInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferredInstallPrompt=e;
+  const host=document.querySelector(".top");
+  if(host && !document.getElementById("installAppBtn")){
+    const b=document.createElement("button");
+    b.id="installAppBtn"; b.className="btn primary"; b.textContent="APP INSTALLIEREN";
+    b.style.marginLeft="8px";
+    b.addEventListener("click",async()=>{
+      if(!deferredInstallPrompt)return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt=null; b.remove();
+    });
+    host.appendChild(b);
+  }
+});
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+
+</body></html>
